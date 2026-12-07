@@ -17,7 +17,7 @@ vi.mock('@google/genai', async () => {
 });
 
 import handler, { type VercelRequest, type VercelResponse } from '../api/analyze-interactions';
-import { STANDARD_DISCLAIMER } from '../shared/clinicalAnalyzer';
+import { FULL_MEDICAL_DISCLAIMER } from '../shared/clinicalAnalyzer';
 
 function createMockRequest(options: {
   method: string;
@@ -173,7 +173,7 @@ describe('Vercel API endpoint /api/analyze-interactions', () => {
     expect(res.getHeaders()['content-type']).toContain('application/json');
     const json = res.getBodyJson();
     expect(json.summary).toBe('Phát hiện 1 tương tác nghiêm trọng.');
-    expect(json.disclaimer).toBe(STANDARD_DISCLAIMER);
+    expect(json.disclaimer).toBe(FULL_MEDICAL_DISCLAIMER);
     expect(Array.isArray(json.interactions)).toBe(true);
   });
 });

@@ -51,3 +51,11 @@ export interface ClinicalPreset {
   patientContext: PatientContext;
   learningPoint: string;
 }
+
+export interface ChatMessage {
+  id: string;
+  role: 'user' | 'model';
+  text: string;
+  timestamp: string;
+  model?: string;
+}

@@ -5,8 +5,10 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import {
   analyzeDrugInteractions,
+  chatWithPharmacist,
   HttpError,
-  type AnalyzeRequestPayload
+  type AnalyzeRequestPayload,
+  type ChatRequestPayload
 } from './shared/clinicalAnalyzer.ts';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -17,7 +19,22 @@ const isProduction = process.env.NODE_ENV === 'production';
 
 async function startServer() {
   const app = express();
-  app.use(express.json({ limit: '256kb' }));
+  app.use(express.json({ limit: '512kb' }));
+
+  app.post('/api/chat', async (req, res) => {
+    try {
+      const result = await chatWithPharmacist(req.body as ChatRequestPayload);
+      res.json(result);
+    } catch (error: unknown) {
+      if (error instanceof HttpError) {
+        res.status(error.statusCode).json({ error: error.message });
+        return;
+      }
+      res.status(500).json({
+        error: 'Không thể kết nối tới Dược sĩ AI vào lúc này. Vui lòng thử lại.'
+      });
+    }
+  });
 
   app.post('/api/analyze-interactions', async (req, res) => {
     try {
