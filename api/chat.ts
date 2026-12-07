@@ -3,7 +3,7 @@ import {
   chatWithPharmacist,
   HttpError,
   type ChatRequestPayload
-} from '../shared/clinicalAnalyzer';
+} from '../services/geminiService.js';
 
 export interface VercelRequest extends IncomingMessage {
   body?: unknown;

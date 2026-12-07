@@ -14,4 +14,4 @@ export {
   type ChatRequestPayload,
   type ChatTurnInput,
   type PatientContextPayload
-} from '../services/geminiService.ts';
+} from '../services/geminiService.js';

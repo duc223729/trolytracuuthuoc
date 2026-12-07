@@ -3,7 +3,7 @@ import {
   analyzeDrugInteractions,
   HttpError,
   type AnalyzeRequestPayload
-} from '../shared/clinicalAnalyzer';
+} from '../services/geminiService.js';
 
 export interface VercelRequest extends IncomingMessage {
   body?: unknown;
