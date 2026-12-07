@@ -40,15 +40,15 @@ describe('getConfiguredModel', () => {
     }
   });
 
-  it('sử dụng gemini-2.5-flash làm giá trị dự phòng khi chưa cấu hình GEMINI_MODEL', () => {
+  it('sử dụng gemini-4-hydrogen làm giá trị dự phòng khi chưa cấu hình GEMINI_MODEL', () => {
     delete process.env.GEMINI_MODEL;
     expect(getConfiguredModel()).toBe(DEFAULT_GEMINI_MODEL);
-    expect(getConfiguredModel()).toBe('gemini-2.5-flash');
+    expect(getConfiguredModel()).toBe('gemini-4-hydrogen');
   });
 
   it('đọc tên mô hình từ biến môi trường GEMINI_MODEL khi đã cấu hình', () => {
-    process.env.GEMINI_MODEL = 'gemini-4-hydrogen';
-    expect(getConfiguredModel()).toBe('gemini-4-hydrogen');
+    process.env.GEMINI_MODEL = 'gemini-4-neon';
+    expect(getConfiguredModel()).toBe('gemini-4-neon');
   });
 });
 
@@ -85,7 +85,7 @@ describe('chatWithPharmacist (Multi-turn Chatbot)', () => {
     });
   });
 
-  it('gửi lịch sử hội thoại đa lượt vào ai.chats.create với temperature 0.2 và tự động gắn cảnh báo y khoa', async () => {
+  it('gửi lịch sử hội thoại đa lượt vào ai.chats.create với cấu hình phù hợp và tự động gắn cảnh báo y khoa', async () => {
     sendMessageMock.mockResolvedValueOnce({
       text: 'Thay Aspirin bằng Paracetamol giúp giảm nguy cơ xuất huyết tiêu hóa khi dùng cùng Warfarin.'
     });
@@ -101,8 +101,9 @@ describe('chatWithPharmacist (Multi-turn Chatbot)', () => {
 
     expect(chatsCreateMock).toHaveBeenCalledTimes(1);
     const createArgs = chatsCreateMock.mock.calls[0][0];
-    expect(createArgs.model).toBe('gemini-2.5-flash');
-    expect(createArgs.config.temperature).toBe(0.2);
+    expect(createArgs.model).toBe('gemini-4-hydrogen');
+    expect(createArgs.config.thinkingConfig).toBeDefined();
+    expect(createArgs.config.temperature).toBeUndefined();
     expect(createArgs.history).toHaveLength(2);
     expect(createArgs.history[0]).toEqual({
       role: 'user',
@@ -112,7 +113,7 @@ describe('chatWithPharmacist (Multi-turn Chatbot)', () => {
     expect(sendMessageMock).toHaveBeenCalledTimes(1);
     expect(sendMessageMock.mock.calls[0][0].message).toContain('Người cao tuổi');
     expect(result.reply).toContain(STANDARD_DISCLAIMER);
-    expect(result.model).toBe('gemini-2.5-flash');
+    expect(result.model).toBe('gemini-4-hydrogen');
   });
 });
 

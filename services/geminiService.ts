@@ -1,6 +1,6 @@
 import { GoogleGenAI, ThinkingLevel, Type, type Content } from '@google/genai';
 
-export const DEFAULT_GEMINI_MODEL = 'gemini-2.5-flash';
+export const DEFAULT_GEMINI_MODEL = 'gemini-4-hydrogen';
 export const DEFAULT_TEMPERATURE = 0.2;
 
 export const STANDARD_DISCLAIMER =

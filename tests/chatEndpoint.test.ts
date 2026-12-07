@@ -135,6 +135,6 @@ describe('Vercel API endpoint /api/chat', () => {
     const json = res.getBodyJson();
     expect(String(json.reply)).toContain('Warfarin + Aspirin');
     expect(String(json.reply)).toContain(STANDARD_DISCLAIMER);
-    expect(json.model).toBe('gemini-2.5-flash');
+    expect(json.model).toBe('gemini-4-hydrogen');
   });
 });

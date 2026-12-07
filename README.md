@@ -23,7 +23,7 @@
 
 ## Cấu hình & Tùy chỉnh AI Agent
 
-- **Mô hình LLM:** Cấu hình động qua biến môi trường `GEMINI_MODEL` (giá trị dự phòng mặc định: `gemini-2.5-flash`).
+- **Mô hình LLM:** Cấu hình động qua biến môi trường `GEMINI_MODEL` (giá trị dự phòng mặc định: `gemini-4-hydrogen`).
 - **Tham số sinh nội dung:** `temperature = 0.2` (áp dụng cho dòng mô hình hỗ trợ tham số lấy mẫu nhằm đảm bảo tính nhất quán, bám sát kiến thức dược lý).
 - **System Prompt (`services/geminiService.ts`):** Thiết lập vai trò Dược sĩ lâm sàng tại Việt Nam, bắt buộc phân loại 3 mức độ tương tác (`Nhẹ`, `Trung bình`, `Nghiêm trọng`), trình bày bảng tóm tắt Markdown kèm gạch đầu dòng, từ chối lịch sự câu hỏi ngoài phạm vi y dược và luôn kết thúc bằng dòng cảnh báo miễn trừ trách nhiệm y khoa.
 - **Biến môi trường bắt buộc:** `GEMINI_API_KEY` và `GEMINI_MODEL` (khai báo trong Google AI Studio Secrets, `.env.local` ở máy cá nhân và Environment Variables trên Vercel).
@@ -36,7 +36,7 @@
 2. Trong **Project Settings → General → Node.js Version**, chọn **22.x** (đồng bộ với `engines.node` và `.nvmrc`).
 3. Trong **Settings → Environment Variables**, khai báo 2 biến:
    - `GEMINI_API_KEY` = `<API_Key_của_bạn>`
-   - `GEMINI_MODEL` = `gemini-2.5-flash`
+   - `GEMINI_MODEL` = `gemini-4-hydrogen`
 4. Nhấn **Deploy** và chờ Vercel tự động chạy `npm ci` cùng `npm run build`.
 
 ### Cách 2: Chạy thử nghiệm trên máy tính cá nhân (Local)
@@ -48,7 +48,7 @@ npm ci
 
 # Tạo file .env.local với nội dung:
 # GEMINI_API_KEY=your_api_key_here
-# GEMINI_MODEL=gemini-2.5-flash
+# GEMINI_MODEL=gemini-4-hydrogen
 
 npm run dev
 ```
