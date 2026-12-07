@@ -4,6 +4,7 @@ import { MedicationInputPanel } from './components/MedicationInputPanel';
 import { AnalysisResultView } from './components/AnalysisResultView';
 import { ClinicalPresetsSection } from './components/ClinicalPresetsSection';
 import { HistorySection } from './components/HistorySection';
+import { parseMedicationList } from './utils/medications';
 import type {
   AnalysisResult,
   ClinicalPreset,
@@ -19,13 +20,6 @@ const DEFAULT_PATIENT_CONTEXT: PatientContext = {
   hepaticImpairment: false,
   notes: ''
 };
-
-function parseMedicationList(raw: string): string[] {
-  return raw
-    .split(/[\n,;]+/)
-    .map((item) => item.trim())
-    .filter((item) => item.length > 0);
-}
 
 export default function App() {
   const [medicationsText, setMedicationsText] = useState<string>('');
@@ -83,10 +77,25 @@ export default function App() {
         })
       });
 
-      const data = (await response.json()) as AnalysisResult & { error?: string };
+      const rawBody = await response.text();
+      let data: (AnalysisResult & { error?: string }) | null = null;
+      if (rawBody) {
+        try {
+          data = JSON.parse(rawBody) as AnalysisResult & { error?: string };
+        } catch {
+          data = null;
+        }
+      }
 
       if (!response.ok) {
-        throw new Error(data.error || 'Không thể phân tích đơn thuốc. Vui lòng thử lại.');
+        throw new Error(
+          data?.error ||
+            `Máy chủ phản hồi lỗi (HTTP ${response.status}). Vui lòng thử lại sau ít giây.`
+        );
+      }
+
+      if (!data) {
+        throw new Error('Phản hồi từ máy chủ không đúng định dạng JSON. Vui lòng thử lại.');
       }
 
       setResult(data);
